@@ -1,10 +1,10 @@
-# logger.py - Centralized, rotating logger for the speed limit project
+# logger.py - Centralized, rotating logger
 import logging
 from logging.handlers import RotatingFileHandler
 import os
 from config import LOG_LEVEL, LOG_FILE, LOG_MAX_MB, LOG_BACKUP_COUNT
 
-# Ensure log directory exists (automotive-ready)
+# Ensure log directory exists
 os.makedirs(os.path.dirname(LOG_FILE), exist_ok=True)
 
 def get_logger(name="speed_limit"):
@@ -24,7 +24,7 @@ def get_logger(name="speed_limit"):
         file_handler.setFormatter(formatter)
         logger.addHandler(file_handler)
         
-        # Console output kept for development (you can comment out later)
+        # Console output for development
         console_handler = logging.StreamHandler()
         console_handler.setFormatter(formatter)
         logger.addHandler(console_handler)

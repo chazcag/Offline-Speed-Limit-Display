@@ -3,9 +3,12 @@
 import time
 import subprocess
 from threading import Thread
+from config import POWER_HOLD_PIN, ACC_PIN, SHUTDOWN_DELAY_SECONDS, GPIO_CHIP
+from gpiozero import Device
+from gpiozero.pins.lgpio import LGPIOFactory
+Device.pin_factory = LGPIOFactory(chip=GPIO_CHIP)
 from gpiozero import DigitalOutputDevice, DigitalInputDevice
 from logger import get_logger
-from config import POWER_HOLD_PIN, ACC_PIN, SHUTDOWN_DELAY_SECONDS
 from map_update_utils import needs_map_update, is_on_home_wifi, is_within_home_geofence, mark_map_update_complete
 
 logger = get_logger("power_manager")

@@ -117,7 +117,6 @@ if __name__ == "__main__":
     ser = serial.Serial(SERIAL_PORT, BAUD_RATE, timeout=0.1)
     decoder = NazaDecoder()
     result = get_decoded_message(ser, decoder)
-#    print(f"Decoded GPS: Lat: {result['lat']:.7f}, Lon: {result['lon']:.7f}, Sats: {result['sats']}, Fix: {result['fix_type']}, Seq: {result['seq_num']}")
     print(f"Decoded GPS: Lat: {result['lat']:.7f}, Lon: {result['lon']:.7f}, "
           f"Sats: {result['sats']}, Fix: {result['fix_type']}, Seq: {result['seq_num']}, "
           f"Date: {result['date']} Time: {result['time']}")

@@ -1,7 +1,6 @@
 [Unit]
 Description=Offline Speed Limit Display - Power Manager (ACC + MOSFET hold)
 After=multi-user.target
-Before=speed-limit_core.service 
 
 [Service]
 Type=simple

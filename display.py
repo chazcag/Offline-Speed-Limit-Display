@@ -1,8 +1,12 @@
-# display.py - Stable version with flicker-free multiplexing and multiple animations
+# display.py - 2 digit multiplexing and multiple animations
 
 import threading
 import time
 from animations import ANIMATIONS, DEFAULT_ANIMATION
+from config import SGMT_GPIO, COMMON_D1_PIN, COMMON_D2_PIN, GPIO_CHIP
+from gpiozero import Device
+from gpiozero.pins.lgpio import LGPIOFactory
+Device.pin_factory = LGPIOFactory(chip=GPIO_CHIP)
 from gpiozero import LED
 from time import sleep
 from logger import get_logger

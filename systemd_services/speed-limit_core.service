@@ -1,6 +1,7 @@
 [Unit]
 Description=Offline Speed Limit Display main program
 After=network.target
+Wants=speed-limit_core.service
 
 [Service]
 Type=simple

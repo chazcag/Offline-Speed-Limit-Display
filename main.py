@@ -1,4 +1,4 @@
-# main.py - Entry point for the speed limit dash display (FIXED v4 - one-time GPS time sync)
+# main.py - Entry point for the speed limit dash display
 
 import serial
 import time
@@ -19,7 +19,7 @@ ser = None
 decoder = None
 map_manager = None
 last_speed_limit = None
-time_synced = False   # ← NEW: one-time flag
+time_synced = False   # One-time flag
 
 def sync_system_time(gps_result):
     global time_synced
@@ -27,7 +27,7 @@ def sync_system_time(gps_result):
         dt_str = f"{gps_result['date']} {gps_result['time']}"
         dt = datetime.datetime.strptime(dt_str, "%Y-%m-%d %H:%M:%S")
 
-        # Quick sanity check — GPS modules sometimes report garbage years
+        # Quick sanity check; GPS modules sometimes report garbage years
         if dt.year < 2024 or dt.year > 2035:
             logger.warning(f"GPS date looks invalid ({dt_str}) — skipping time sync")
             return
@@ -36,7 +36,7 @@ def sync_system_time(gps_result):
         subprocess.run(["sudo", "timedatectl", "set-ntp", "false"],
                        check=True, capture_output=True)
 
-        # Now set the time
+        # Set the time
         subprocess.run(["sudo", "timedatectl", "set-time", dt.strftime("%Y-%m-%d %H:%M:%S")],
                        check=True, capture_output=True)
 
@@ -45,7 +45,7 @@ def sync_system_time(gps_result):
 
     except Exception as e:
         logger.warning(f"GPS time sync failed: {e}")
-        # Do NOT mark as synced so we can try again on next boot if needed
+        # Do NOT mark as synced so it can retry next boot if needed
 
 def graceful_shutdown(signum, frame):
     logger.info(f"Received signal {signum} — shutting down gracefully")
@@ -116,7 +116,7 @@ def main():
                 if last_speed_limit is not None:
                     last_speed_limit = None
 
-            time.sleep(2)  # 0.5 Hz update rate is perfect
+            time.sleep(2)  # 0.5 Hz update rate (every other second)
 
         except Exception as e:
             logger.error(f"Main loop exception: {e}", exc_info=True)
