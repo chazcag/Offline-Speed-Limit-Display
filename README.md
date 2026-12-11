@@ -30,6 +30,3 @@ This is made possible by [OpenStreetMap (and their region downloads)](https://do
   - subprocess
   - threading
   - time
-
-### Status
-Still in progress. Home stretch, only a few features left to add, however the current code works well as is. 
